@@ -14,6 +14,7 @@
 
     # Hardware
     ./modules/hardware.nix
+    ./modules/gpu-unlock.nix
     ./modules/audio.nix
 
     # Desktop & user

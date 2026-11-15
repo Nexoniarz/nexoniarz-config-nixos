@@ -10,7 +10,7 @@ My personal NixOS system configuration.
 - **Terminal:** Konsole
 - **Shell:** Zsh
 - **Audio:** PipeWire
-- **GPU:** Radeon Vega 8 iGPU for the desktop, NVIDIA RTX 3060 Ti (open kernel modules) via PRIME offload for games and LLMs
+- **GPU:** Radeon Vega 8 iGPU for the desktop, NVIDIA RTX 3060 12 GB (open kernel modules) via PRIME offload for games and LLMs, tensor cores unlocked with [gpu-unlock](https://github.com/Zagitta/gpu-unlock)
 
 ## Layout
 
@@ -24,6 +24,7 @@ My personal NixOS system configuration.
 | `modules/security.nix` | sysctl hardening, sudo, firejail, GnuPG, polkit |
 | `modules/remote.nix` | SSH between my machines (keys only) and ZeroVRAM's port 8080, both for the home network only; fixed host names `nexo-pc` / `nexo-laptop` |
 | `modules/hardware.nix` | GPU, tablet, Bluetooth, I2C, RTL-SDR, OpenRGB, printing |
+| `modules/gpu-unlock.nix` | [gpu-unlock](https://github.com/Zagitta/gpu-unlock): full-rate FP16/BF16/TF32 tensor cores on the RTX 3060, loaded in the initrd before `nvidia` |
 | `modules/audio.nix` | PipeWire |
 | `modules/desktop.nix` | Plasma, SDDM, fonts, theming |
 | `modules/users.nix` | Account, shell, Steam, Flatpak |
@@ -33,6 +34,7 @@ My personal NixOS system configuration.
 | `modules/fastfetch.nix` | Installs `configs/fastfetch/config.jsonc` system-wide |
 | `modules/firefox.nix` | Firefox, with prefs from `configs/firefox/prefs.js` (reapplied each start, not locked), and its own font list without the Microsoft core fonts (against font fingerprinting) |
 | `configs/` | Plain app config files (Firefox prefs, fastfetch) used by the modules |
+| `pkgs/gpu-unlock/` | Package for the gpu-unlock kernel module and its firmware (extracted at build time from the pinned NVIDIA 610.43.03 driver); `src/` is the upstream 2.0.0 source |
 
 ## NexoPass
 

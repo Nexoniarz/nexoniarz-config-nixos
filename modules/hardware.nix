@@ -7,7 +7,7 @@
   };
 
   # PRIME offload: the 5700G's Radeon Vega 8 iGPU runs the desktop (monitors
-  # plugged into the motherboard), the RTX 3060 Ti only wakes up for games
+  # plugged into the motherboard), the RTX 3060 only wakes up for games
   # and LLMs. Needs in the BIOS: Integrated Graphics = Forced/Enabled and
   # primary display = IGD/iGPU. KWin then picks the iGPU as the boot VGA.
   # amdgpu loads by itself; hardware.graphics provides Mesa (RADV, radeonsi).
