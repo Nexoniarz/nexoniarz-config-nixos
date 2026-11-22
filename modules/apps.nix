@@ -58,6 +58,7 @@ in
     lmms
     openrgb
     krita
+    monero-gui
 
     # Games
     prismlauncher
