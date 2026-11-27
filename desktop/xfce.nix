@@ -12,7 +12,8 @@ let
   xfceDefaults = pkgs.writeShellScript "xfce-defaults" ''
     done=''${XDG_CONFIG_HOME:-$HOME/.config}/xprism/xfce-defaults-done
     [ -e "$done" ] && exit 0
-    set() { ${pkgs.xfconf}/bin/xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4"; }
+    q=${pkgs.xfconf}/bin/xfconf-query
+    set() { $q -c "$1" -p "$2" -n -t "$3" -s "$4"; }
 
     # XPrism composites the windows itself (ARGB, opacity, VRR, direct
     # scanout for fullscreen games). xfwm4's own compositor would take that
@@ -20,12 +21,53 @@ let
     set xfwm4 /general/use_compositing bool false
     set xfwm4 /general/theme string ${theme}
 
+    # Windows, KDE-style: Super+drag moves (Super+right-drag resizes)
+    # instead of Alt, so apps keep Alt+drag. Dragging a window to the screen
+    # edge tiles it instead of jumping to the next workspace, and
+    # Super+scroll / scrolling on a title bar don't zoom or roll up windows.
+    set xfwm4 /general/easy_click string Super
+    set xfwm4 /general/wrap_windows bool false
+    set xfwm4 /general/tile_on_move bool true
+    set xfwm4 /general/zoom_desktop bool false
+    set xfwm4 /general/mousewheel_rollup bool false
+
     set xsettings /Net/ThemeName string ${theme}
     set xsettings /Net/IconThemeName string ${icons}
     set xsettings /Gtk/CursorThemeName string ${cursor}
     set xsettings /Gtk/CursorThemeSize int 24
 
+    # Keyboard shortcuts. Xfce uses the "custom" set only once it holds a
+    # full copy of the defaults (what Settings does on the first change), so
+    # copy them, then change ours.
+    for group in commands xfwm4; do
+      $q -c xfce4-keyboard-shortcuts -l -v | grep "^/$group/default/" |
+        while read -r prop value; do
+          case $value in true|false) type=bool ;; *) type=string ;; esac
+          set xfce4-keyboard-shortcuts "''${prop/\/default\//\/custom\/}" $type "$value"
+        done
+      set xfce4-keyboard-shortcuts /$group/custom/override bool true
+    done
+    key() { set xfce4-keyboard-shortcuts "/$1/custom/$2" string "$3"; }
+
+    key commands Print "spectacle"
+    key commands "<Shift>Print" "spectacle -r"
+    key commands "<Alt>Print" "spectacle -a"
+    key commands Super_L "xfce4-popup-whiskermenu"
+    key commands "<Primary><Alt>t" "xfce4-terminal"
+    key xfwm4 "<Super>Left" tile_left_key
+    key xfwm4 "<Super>Right" tile_right_key
+    key xfwm4 "<Super>Up" maximize_window_key
+    key xfwm4 "<Super>Down" hide_window_key
+    key xfwm4 "<Super>d" show_desktop_key
+
     mkdir -p "$(dirname "$done")" && touch "$done"
+  '';
+
+  # The panel Xfce creates at first login, with the Whisker menu (search,
+  # favourites; opened by the Super key) instead of the plain app menu.
+  panelDefaults = pkgs.runCommand "xfce4-panel-default.xml" { } ''
+    sed 's/value="applicationsmenu"/value="whiskermenu"/' \
+      ${pkgs.xfce4-panel}/etc/xdg/xfce4/panel/default.xml > $out
   '';
 in
 {
@@ -39,6 +81,8 @@ in
   };
 
   programs.thunar.plugins = with pkgs; [ thunar-archive-plugin thunar-volman ];
+  environment.etc."xdg/xfce4/panel/default.xml".source = panelDefaults;
+
   services.tumbler.enable = true;
   services.gvfs.enable = true;
 

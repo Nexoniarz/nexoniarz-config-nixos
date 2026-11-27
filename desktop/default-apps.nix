@@ -57,9 +57,16 @@
       kateMimes = [
         "text/plain" "text/markdown" "text/x-csrc" "text/x-c++src" "text/x-chdr"
         "text/x-c++hdr" "text/x-python" "text/x-java" "text/x-shellscript"
-        "text/x-nix" "text/css" "text/html" "text/xml" "application/json"
+        "text/x-nix" "text/css" "text/xml" "application/json"
         "application/x-yaml" "application/toml" "application/javascript"
         "application/x-shellscript" "text/x-log"
+      ];
+      firefoxMimes = [
+        "text/html" "application/xhtml+xml" "x-scheme-handler/http"
+        "x-scheme-handler/https" "x-scheme-handler/chrome"
+        "application/x-extension-htm" "application/x-extension-html"
+        "application/x-extension-shtml" "application/x-extension-xht"
+        "application/x-extension-xhtml"
       ];
       line = desktop: mime: "${mime}=${desktop}";
     in
@@ -72,5 +79,6 @@
       ${lib.concatMapStringsSep "\n" (line "vlc.desktop") vlcMimes}
       ${lib.concatMapStringsSep "\n" (line "org.gnome.Lollypop.desktop") lollypopMimes}
       ${lib.concatMapStringsSep "\n" (line "org.kde.kate.desktop") kateMimes}
+      ${lib.concatMapStringsSep "\n" (line "firefox.desktop") firefoxMimes}
     '';
 }
