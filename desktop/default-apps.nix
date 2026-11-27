@@ -1,13 +1,9 @@
 { config, pkgs, lib, ... }:
 
 {
-  environment.systemPackages = with pkgs; [
-    libreoffice-qt6
-  ];
-
   # GIO picks the terminal from here for "Open Terminal" style actions.
   environment.etc."xdg/xdg-terminals.list".text = ''
-    org.kde.konsole.desktop
+    xfce4-terminal.desktop
   '';
 
   # System-level fallbacks. Per the XDG spec these are only consulted for a
@@ -69,7 +65,7 @@
     in
     ''
       [Default Applications]
-      inode/directory=org.kde.dolphin.desktop
+      inode/directory=thunar.desktop
       ${lib.concatMapStringsSep "\n" (line "org.kde.gwenview.desktop") gwenviewMimes}
       ${lib.concatMapStringsSep "\n" (line "org.kde.ark.desktop") arkMimes}
       ${lib.concatMapStringsSep "\n" (line "org.kde.okular.desktop") okularMimes}

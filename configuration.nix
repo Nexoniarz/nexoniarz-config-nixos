@@ -1,30 +1,15 @@
-{ config, pkgs, ... }:
+{ ... }:
 
+# Each folder has a default.nix that lists its files.
 {
   imports = [
     ./hardware-configuration.nix
 
-    # Core system
-    ./modules/boot.nix
-    ./modules/networking.nix
-    ./modules/locale.nix
-    ./modules/nix-settings.nix
-    ./modules/security.nix
-    ./modules/remote.nix
-
-    # Hardware
-    ./modules/hardware.nix
-    ./modules/gpu-unlock.nix
-    ./modules/audio.nix
-
-    # Desktop & user
-    ./modules/desktop.nix
-    ./modules/users.nix
-    ./modules/apps.nix
-    ./modules/default-apps.nix
-    ./modules/scripts.nix
-    ./modules/fastfetch.nix
-    ./modules/firefox.nix
+    ./system     # boot, network, locale, Nix, security, SSH, user account
+    ./hardware   # GPUs, gpu-unlock, audio, Bluetooth and other devices
+    ./desktop    # XPrism, Xfce, LightDM, fonts, default apps
+    ./apps       # installed programs, Firefox, scripts, games, VMware
+    ./pkgs       # things compiled here: XPrism, NexoPass GUI, gpu-unlock
   ];
 
   # Do not change this value. Read documentation before updating.
