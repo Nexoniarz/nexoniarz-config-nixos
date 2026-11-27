@@ -16,7 +16,7 @@
   # cramming several onto one line silently hides all but the first.
   environment.etc."xdg/mimeapps.list".text =
     let
-      gwenviewMimes = [
+      gthumbMimes = [
         "image/avif" "image/gif" "image/heif" "image/jpeg"
         "image/jxl" "image/png" "image/bmp" "image/x-eps" "image/x-icns"
         "image/x-ico" "image/x-portable-bitmap" "image/x-portable-graymap"
@@ -37,7 +37,7 @@
         "application/x-7z-compressed" "application/vnd.rar" "application/zip"
         "application/x-java-archive" "application/x-arj"
       ];
-      okularMimes = [
+      atrilMimes = [
         "application/pdf" "application/x-pdf" "image/vnd.djvu" "application/epub+zip"
         "application/x-fictionbook+xml" "application/x-mobipocket-ebook"
         "image/x-portable-document" "application/x-cbr" "application/x-cbz"
@@ -49,7 +49,7 @@
         "video/3gpp" "video/ogg" "video/x-theora+ogg" "video/x-ogm+ogg"
         "application/x-matroska" "application/vnd.rn-realmedia"
       ];
-      elisaMimes = [
+      lollypopMimes = [
         "audio/mpeg" "audio/flac" "audio/x-flac" "audio/ogg" "audio/x-vorbis+ogg"
         "audio/opus" "audio/x-opus+ogg" "audio/mp4" "audio/aac" "audio/x-wav"
         "audio/wav" "audio/x-ms-wma" "audio/x-aiff" "audio/x-musepack"
@@ -66,11 +66,11 @@
     ''
       [Default Applications]
       inode/directory=thunar.desktop
-      ${lib.concatMapStringsSep "\n" (line "org.kde.gwenview.desktop") gwenviewMimes}
+      ${lib.concatMapStringsSep "\n" (line "org.gnome.gThumb.desktop") gthumbMimes}
       ${lib.concatMapStringsSep "\n" (line "org.kde.ark.desktop") arkMimes}
-      ${lib.concatMapStringsSep "\n" (line "org.kde.okular.desktop") okularMimes}
+      ${lib.concatMapStringsSep "\n" (line "atril.desktop") atrilMimes}
       ${lib.concatMapStringsSep "\n" (line "vlc.desktop") vlcMimes}
-      ${lib.concatMapStringsSep "\n" (line "org.kde.elisa.desktop") elisaMimes}
+      ${lib.concatMapStringsSep "\n" (line "org.gnome.Lollypop.desktop") lollypopMimes}
       ${lib.concatMapStringsSep "\n" (line "org.kde.kate.desktop") kateMimes}
     '';
 }

@@ -30,6 +30,8 @@ let
 in
 {
   services.xserver.desktopManager.xfce.enable = true;
+  # Spectacle (below) takes screenshots instead.
+  environment.xfce.excludePackages = [ pkgs.xfce4-screenshooter ];
 
   services.xserver.xkb = {
     layout = "pl";
@@ -44,7 +46,7 @@ in
     xfce4-whiskermenu-plugin   # searchable app menu
     xfce4-pulseaudio-plugin    # volume in the panel
     xfce4-clipman-plugin       # clipboard history
-    xfce4-screenshooter
+    kdePackages.spectacle      # screenshots (KDE's tool, works on X11)
     xfce4-taskmanager
 
     gruvbox-gtk-theme
@@ -63,7 +65,7 @@ in
     })
   ];
 
-  # Qt apps (Kate, Okular, Gwenview...) follow the GTK theme.
+  # Qt apps (Kate, Ark, VLC, Krita...) follow the GTK theme.
   qt = {
     enable = true;
     platformTheme = "gtk2";

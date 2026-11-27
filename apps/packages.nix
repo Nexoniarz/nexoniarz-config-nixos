@@ -42,15 +42,16 @@
     unzip
     unrar
 
-    # Everyday apps. The KDE ones work fine outside Plasma; Xfce brings
+    # Everyday apps. GTK 3 where possible, so they follow the Gruvbox theme;
+    # Kate and Ark stay (Qt, themed through qt.platformTheme). Xfce brings
     # Thunar (files) and xfce4-terminal.
-    kdePackages.gwenview
-    kdePackages.kate
-    kdePackages.kcalc
-    kdePackages.okular
-    kdePackages.elisa
+    kdePackages.kate     # text editor
+    atril                # PDF, DjVu, EPUB, comics
+    gthumb               # images: viewer and editor
+    lollypop             # music
+    qalculate-gtk        # calculator
+    libreoffice          # GTK build
     linphonePackages.linphone-desktop
-    libreoffice-qt6
     lmstudio
   ];
 }
