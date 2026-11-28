@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation rec {
   pname = "xprism-control";
-  version = "26.11.02";
+  version = "26.11.03";
 
   src = fetchFromGitHub {
     owner = "XPrismOrg";
     repo = "xprism-control";
     tag = "v${version}";
-    hash = "sha256-6yrc4KU2F7gpYpGu844rMD2nPx6L/Y4wCfaP5PJVjbs=";
+    hash = "sha256-QAxB4jUpXIg7RzWPIGL6XlDd3zroXfV4Kg2ZjgPgiWA=";
   };
 
   strictDeps = true;

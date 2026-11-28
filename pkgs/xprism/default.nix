@@ -16,13 +16,13 @@
 
 xorg-server.overrideAttrs (old: rec {
   pname = "xprism";
-  version = "26.11.01";
+  version = "26.11.02";
 
   src = fetchFromGitHub {
     owner = "XPrismOrg";
     repo = "xserver";
     tag = "v${version}";
-    hash = "sha256-5goudd1D66kmmWvaIvqOgEtBXXXLkPEW282h8XHLK8E=";
+    hash = "sha256-9U8NyVot4uAp6GKA6lAMdSODOT6uiLOmc4Ko4hi8aWQ=";
   };
 
   patches = [ ];
