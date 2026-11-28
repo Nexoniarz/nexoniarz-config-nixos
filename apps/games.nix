@@ -6,12 +6,16 @@
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
 
-    # Vulkan games (Proton/DXVK/VKD3D, native Vulkan) render on the RTX.
-    # OpenGL offload would need NVIDIA's X driver, which XPrism can't load
-    # yet (see ../desktop/xprism.nix), so OpenGL games use the iGPU.
+    # Games render on the RTX, Vulkan and OpenGL alike. OpenGL offload needs
+    # no NVIDIA X driver: XPrism (modesetting + glamor on the iGPU) offers
+    # DRI3 and Present, and NVIDIA's libGLX renders on the RTX and hands
+    # its frames over through them (what `nvidia-offload` does).
     package = pkgs.steam.override {
       extraEnv = {
         __VK_LAYER_NV_optimus = "NVIDIA_only";
+        __NV_PRIME_RENDER_OFFLOAD = "1";
+        __NV_PRIME_RENDER_OFFLOAD_PROVIDER = "NVIDIA-G0";
+        __GLX_VENDOR_LIBRARY_NAME = "nvidia";
       };
     };
   };

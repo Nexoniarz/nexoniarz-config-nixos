@@ -66,11 +66,12 @@ in
   # xf86-video-amdgpu) with XPrism's.
   services.xserver.modules = lib.mkForce ([ xprism ] ++ inputDrivers);
 
-  # Only the iGPU, with modesetting. NVIDIA's own X driver (595) loads but
-  # corrupts XPrism's screen data (XFIXES aborts at startup, 2026-11-28), so
-  # it isn't loaded. The RTX still renders through Vulkan (Proton/DXVK) and
-  # CUDA; only OpenGL offload needs NVIDIA's X driver. AutoAddGPU off keeps
-  # the NVIDIA cards from being added as extra modesetting GPU screens.
+  # Only the iGPU, with modesetting; NVIDIA's own X driver isn't loaded (it
+  # bypasses XPrism's namespace checks). The RTX still renders everything:
+  # Vulkan and CUDA directly, OpenGL through `nvidia-offload` (NVIDIA's
+  # libGLX over XPrism's DRI3 and Present; tested 2026-11-28). AutoAddGPU
+  # off keeps the NVIDIA cards from being added as extra modesetting GPU
+  # screens.
   services.xserver.drivers = lib.mkForce [
     {
       name = "modesetting";
