@@ -92,6 +92,7 @@ in
     xfce4-pulseaudio-plugin    # volume in the panel
     xfce4-clipman-plugin       # clipboard history
     kdePackages.spectacle      # screenshots (KDE's tool, works on X11)
+    kdePackages.qqc2-desktop-style   # Qt Quick style for KDE apps (Spectacle)
     xfce4-taskmanager
 
     gruvbox-gtk-theme
@@ -110,11 +111,14 @@ in
     })
   ];
 
-  # Qt apps (Kate, Ark, VLC, Krita...) follow the GTK theme.
+  # Qt apps (Kate, Ark, Spectacle, VLC, Krita...) use KDE's own integration
+  # and Breeze, with the colours from ~/.config/kdeglobals (Breeze Dark from
+  # Plasma). The "gtk2" style only exists for Qt 5, and Qt Quick apps such as
+  # Spectacle crashed looking for it.
   qt = {
     enable = true;
-    platformTheme = "gtk2";
-    style = "gtk2";
+    platformTheme = "kde";
+    style = "breeze";
   };
 
   environment.extraInit = ''
