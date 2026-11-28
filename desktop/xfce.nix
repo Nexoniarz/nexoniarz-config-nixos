@@ -31,6 +31,12 @@ let
     set xfwm4 /general/zoom_desktop bool false
     set xfwm4 /general/mousewheel_rollup bool false
 
+    # The panels go on the main display (XPrism Control Panel: Displays),
+    # not on whichever monitor is leftmost (Xfce's default).
+    for panel in 1 2; do
+      set xfce4-panel /panels/panel-$panel/output-name string Primary
+    done
+
     set xsettings /Net/ThemeName string ${theme}
     set xsettings /Net/IconThemeName string ${icons}
     set xsettings /Gtk/CursorThemeName string ${cursor}
