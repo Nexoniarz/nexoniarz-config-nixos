@@ -16,7 +16,13 @@
     };
   };
 
+  # FPS/frame-time overlay: `mangohud %command%` in a Steam game's launch
+  # options, or `mangohud <game>`. Steam's sandbox finds it through
+  # extraPackages; Shift_R+F12 toggles it.
+  programs.steam.extraPackages = [ pkgs.mangohud ];
+
   users.users."nexoniarz".packages = with pkgs; [
+    mangohud
     prismlauncher
     osu-lazer-bin
   ];
