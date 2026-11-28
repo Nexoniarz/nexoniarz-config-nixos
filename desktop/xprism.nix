@@ -6,7 +6,6 @@
 # XPrism's driver ABI is newer than stock Xorg's, so drivers built for stock
 # Xorg don't load. The input drivers are rebuilt against XPrism here, and the
 # iGPU uses modesetting (built into XPrism) instead of xf86-video-amdgpu.
-# NVIDIA's own X driver is accepted as is.
 #
 # If XPrism ever fails to start, LightDM shows a black screen: switch to a TTY
 # with Ctrl+Alt+F3, or pick the previous generation in Limine.
@@ -23,16 +22,14 @@ in
   services.xserver.displayManager.xserverBin = lib.mkForce "${xprism}/bin/X";
 
   # Replaces the list NixOS builds (stock Xorg's modules, stock input drivers,
-  # xf86-video-amdgpu) with XPrism's, plus the modules of the GPU drivers below
-  # (NVIDIA's X driver). XPrism comes first, so its libglx.so wins.
-  services.xserver.modules = lib.mkForce (
-    [ xprism ]
-    ++ inputDrivers
-    ++ lib.concatLists (lib.catAttrs "modules" config.services.xserver.drivers)
-  );
+  # xf86-video-amdgpu) with XPrism's.
+  services.xserver.modules = lib.mkForce ([ xprism ] ++ inputDrivers);
 
-  # The GPU layout that hardware/graphics.nix sets up through the NVIDIA module
-  # (PRIME offload), but with modesetting on the iGPU.
+  # Only the iGPU, with modesetting. NVIDIA's own X driver (595) loads but
+  # corrupts XPrism's screen data (XFIXES aborts at startup, 2026-11-28), so
+  # it isn't loaded. The RTX still renders through Vulkan (Proton/DXVK) and
+  # CUDA; only OpenGL offload needs NVIDIA's X driver. AutoAddGPU off keeps
+  # the NVIDIA cards from being added as extra modesetting GPU screens.
   services.xserver.drivers = lib.mkForce [
     {
       name = "modesetting";
@@ -44,19 +41,13 @@ in
         Option "VariableRefresh" "true"
       '';
     }
-    {
-      name = "nvidia";
-      display = false;   # offload only: no screen of its own
-      modules = [ config.hardware.nvidia.package.bin ];
-      deviceSection = ''
-        Option "SidebandSocketPath" "/run/nvidia-xdriver/"
-        BusID "${prime.nvidiaBusId}"
-      '';
-      screenSection = ''
-        Option "RandRRotation" "on"
-      '';
-    }
   ];
+  # Still in videoDrivers (hardware/graphics.nix) for the kernel module,
+  # Vulkan and CUDA; this tells NixOS not to expect an X driver entry for it.
+  services.xserver.externallyConfiguredDrivers = [ "nvidia" ];
+  services.xserver.serverFlagsSection = ''
+    Option "AutoAddGPU" "false"
+  '';
 
   # `Xorg` and `X` in PATH are XPrism's, not stock Xorg's.
   services.xserver.excludePackages = [ pkgs.xorg-server pkgs.xterm ];

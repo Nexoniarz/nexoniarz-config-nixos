@@ -23,7 +23,7 @@
     prime = {
       offload.enable = true;
       offload.enableOffloadCmd = true;   # `nvidia-offload <app>` runs it on the RTX
-      amdgpuBusId = "PCI:7:0:0";
+      amdgpuBusId = "PCI:8:0:0";   # lspci: 08:00.0 (the 3060 Ti at 04:00.0 shifted it)
       nvidiaBusId = "PCI:1:0:0";
     };
   };
