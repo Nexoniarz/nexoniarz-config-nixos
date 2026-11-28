@@ -52,6 +52,7 @@ let
     key commands Print "spectacle"
     key commands "<Shift>Print" "spectacle -r"
     key commands "<Alt>Print" "spectacle -a"
+    key commands "<Shift><Super>s" "spectacle -r"   # region, like Win+Shift+S
     key commands Super_L "xfce4-popup-whiskermenu"
     key commands "<Primary><Alt>t" "xfce4-terminal"
     key xfwm4 "<Super>Left" tile_left_key
