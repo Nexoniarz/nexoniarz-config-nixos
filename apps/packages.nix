@@ -42,6 +42,24 @@
     unzip
     unrar
 
+    # X11 tools
+    xdotool       # fake keyboard/mouse input, move/focus windows from scripts
+    xscreensaver  # screensaver and screen locker
+    xclip         # clipboard from the terminal
+    xsel          # clipboard (some scripts expect this one)
+    wmctrl        # list, move, resize and close windows
+    xev           # show key codes and X events
+    xprop         # window properties (class, title, PID)
+    xwininfo      # window geometry and IDs
+    xkill         # click a window to kill it
+    xrandr        # screens: resolution, refresh rate, layout
+    arandr        # GUI for xrandr
+    xinput        # mice, touchpads, tablets: list and configure
+    xset          # DPMS, screen blanking, key repeat
+    xmodmap       # remap keys
+    xdpyinfo      # info about the X display
+    xhost         # X server access control
+
     # Everyday apps. GTK 3 where possible, so they follow the Gruvbox theme;
     # Kate and Ark stay (Qt, themed through qt.platformTheme). Xfce brings
     # Thunar (files) and xfce4-terminal.
