@@ -82,6 +82,13 @@ in
   # Spectacle (below) takes screenshots instead.
   environment.xfce.excludePackages = [ pkgs.xfce4-screenshooter ];
 
+  # XScreenSaver instead of xfce4-screensaver (which has hardly any
+  # screensavers). Both can't run at once: xscreensaver refuses to start
+  # while xfce4-screensaver is up. Settings: xscreensaver-settings.
+  # Xfce's lock (xflock4) falls back to xscreensaver-command -lock.
+  services.xserver.desktopManager.xfce.enableScreensaver = false;
+  services.xscreensaver.enable = true;
+
   services.xserver.xkb = {
     layout = "pl";
     variant = "";

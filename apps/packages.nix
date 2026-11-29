@@ -44,7 +44,7 @@
 
     # X11 tools
     xdotool       # fake keyboard/mouse input, move/focus windows from scripts
-    xscreensaver  # screensaver and screen locker
+    xscreensaver  # xscreensaver-settings, xscreensaver-command (service: desktop/xfce.nix)
     xclip         # clipboard from the terminal
     xsel          # clipboard (some scripts expect this one)
     wmctrl        # list, move, resize and close windows
