@@ -81,6 +81,9 @@ in
         BusID "${prime.amdgpuBusId}"
         # FreeSync on the AOC (tested with XPrism on this monitor).
         Option "VariableRefresh" "true"
+        # Test 2026-11-29: video blinks (old/black frames); try the legacy
+        # modesetting path instead of atomic. Remove if it doesn't help.
+        Option "Atomic" "false"
       '';
     }
   ];
