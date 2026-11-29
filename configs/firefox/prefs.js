@@ -114,12 +114,12 @@ pref("browser.urlbar.speculativeConnect.enabled", false);
 pref("network.captive-portal-service.enabled", false);
 pref("network.connectivity-service.enabled", false);
 
-/*** GPU VIDEO DECODING (RTX 3060 Ti, nvidia-vaapi-driver) ***/
+/*** GPU VIDEO DECODING (AMD iGPU, radeonsi VA-API) ***/
 
-// Firefox blocklists VA-API on NVIDIA; force it on. The 3060 Ti decodes
-// H.264, VP9 and AV1 in hardware. (media.ffmpeg.vaapi.enabled is gone
-// since Firefox 137; this pref replaced it.)
-pref("media.hardware-video-decoding.force-enabled", true);
+// Video decodes on the iGPU (hardware/graphics.nix). Firefox turns VA-API
+// on for AMD by itself, so it is not forced: forcing skipped Firefox's
+// own checks and made videos blink (an old or black frame for a moment)
+// on XPrism + Xfce, 2026-11-29.
 pref("media.rdd-ffmpeg.enabled", true);
 pref("gfx.webrender.all", true);
 
